@@ -16,14 +16,22 @@ import {
   Upload,
   FileText,
   X,
+<<<<<<< HEAD
   ClipboardList,
   Search,
+=======
+  CheckCircle2,
+  ClipboardList,
+>>>>>>> ee161ddac11f144f587681b747fffd828dbc6e54
 } from "lucide-vue-next";
 
 const enrutador = useRouter();
 const clientes = ref<any[]>([]);
 const listaPersonal = ref<any[]>([]);
+<<<<<<< HEAD
 const listaProductos = ref<any[]>([]);
+=======
+>>>>>>> ee161ddac11f144f587681b747fffd828dbc6e54
 const cargando = ref(false);
 const exito = ref(false);
 const error = ref<string | null>(null);
@@ -53,6 +61,7 @@ const archivoVistaPrevia = ref<string | null>(null);
 
 onMounted(async () => {
   try {
+<<<<<<< HEAD
     const [resClientes, resPersonal, resProductos] = await Promise.all([
       api.get("/api/Cliente"),
       api.get("/api/Personal"),
@@ -61,6 +70,14 @@ onMounted(async () => {
     clientes.value = resClientes.data;
     listaPersonal.value = resPersonal.data.slice(2);
     listaProductos.value = resProductos.data;
+=======
+    const [resClientes, resPersonal] = await Promise.all([
+      api.get("/api/Cliente"),
+      api.get("/api/Personal")
+    ]);
+    clientes.value = resClientes.data;
+    listaPersonal.value = resPersonal.data.slice(2);
+>>>>>>> ee161ddac11f144f587681b747fffd828dbc6e54
   } catch (err) {
     console.error("Error al cargar datos:", err);
     error.value = "No se pudieron cargar los datos iniciales.";
@@ -85,6 +102,7 @@ const eliminarProducto = (indice: number) => {
   }
 };
 
+<<<<<<< HEAD
 const seleccionarFichaTecnica = (indice: number, e: any) => {
   const productoId = e.target.value;
   if (!productoId) return;
@@ -103,6 +121,8 @@ const seleccionarFichaTecnica = (indice: number, e: any) => {
   }
 };
 
+=======
+>>>>>>> ee161ddac11f144f587681b747fffd828dbc6e54
 const manejarCambioArchivo = (e: any) => {
   const archivo = e.target.files[0];
   if (!archivo) return;
@@ -368,6 +388,7 @@ const clienteSeleccionado = () => clientes.value.find((c) => c.clienteId == form
                     </button>
                   </div>
 
+<<<<<<< HEAD
                   <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                     <div class="md:col-span-1">
                       <label class="block text-[10px] font-black uppercase tracking-widest text-blue-500 mb-1.5 flex items-center gap-1.5">
@@ -393,6 +414,11 @@ const clienteSeleccionado = () => clientes.value.find((c) => c.clienteId == form
                   <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
                     <div class="md:col-span-2">
                       <label class="block text-[10px] font-black uppercase tracking-widest text-slate-500 mb-1.5">Producto (Nombre/Item) <span class="text-rose-500">*</span></label>
+=======
+                  <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="md:col-span-2">
+                      <label class="block text-[10px] font-black uppercase tracking-widest text-slate-500 mb-1.5">Producto</label>
+>>>>>>> ee161ddac11f144f587681b747fffd828dbc6e54
                       <input
                         v-model="prod.item"
                         placeholder="Ej: Motor Trifásico IE3"

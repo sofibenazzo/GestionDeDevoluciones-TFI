@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 using System.ComponentModel.DataAnnotations;
+=======
+﻿using System.ComponentModel.DataAnnotations;
+>>>>>>> ee161ddac11f144f587681b747fffd828dbc6e54
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 
@@ -9,7 +13,11 @@ namespace GestionDeDevoluciones.Models
         [Key]
         public int ProductoId { get; set; }
 
+<<<<<<< HEAD
         public int? RemitoId { get; set; }
+=======
+        public int RemitoId { get; set; }
+>>>>>>> ee161ddac11f144f587681b747fffd828dbc6e54
 
         [StringLength(150)]
         public string? Item { get; set; }

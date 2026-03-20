@@ -72,8 +72,13 @@ onMounted(async () => {
 });
 
 const enviarFormulario = async () => {
+<<<<<<< HEAD
   if (!formulario.value.item || formulario.value.cantidad < 1) {
     alert('Por favor complete todos los campos obligatorios (Item, Cantidad).');
+=======
+  if (!formulario.value.remitoId || !formulario.value.item || formulario.value.cantidad < 1) {
+    alert('Por favor complete todos los campos obligatorios (Remito, Item, Cantidad).');
+>>>>>>> ee161ddac11f144f587681b747fffd828dbc6e54
     return;
   }
 
